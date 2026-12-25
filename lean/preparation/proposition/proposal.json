@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for all natural numbers $n,m,k$, we have $n(m+k)=nm+nk$.",
+      "id": "nat-left-distributivity",
+      "lean_fragment": "∀ n m k : Nat, n * (m + k) = n * m + n * k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-820c7cd286f19eea00329ea5fdef87073ef2ede9",
+  "reading": {
+    "en": {
+      "contribution": "This exercise asks the reader to express the two counts as one equality for all natural numbers, including zero. It restates a known theorem and makes no claim of priority.",
+      "credit": "Lean 4 v4.35.0 already proves this law in Init.Data.Nat.Basic. The module credits Floris van Doorn and Leonardo de Moura. Nat.mul_add at lines 237–238 uses Nat.left_distrib, proved by induction on n at lines 229–232.",
+      "motivation": "A rectangular grid is split along a vertical line. Count the cells in the whole grid, then count the cells in each of the two blocks and add the counts. Why do these methods agree even when one block is empty?",
+      "statement": "Prove that for all natural numbers $n,m,k$, we have $n(m+k)=nm+nk$.",
+      "title": "Left distributivity of multiplication over addition on the natural numbers"
+    },
+    "zh": {
+      "contribution": "这道练习要求把两种计数方式写成对所有自然数成立的等式，包括取零的情形。题目复述已知定理，不主张首创。",
+      "credit": "Lean 4 v4.35.0 的 Init.Data.Nat.Basic 已证明这条定律。模块署名为 Floris van Doorn 和 Leonardo de Moura。第 237–238 行的 Nat.mul_add 使用第 229–232 行对 n 作归纳证明的 Nat.left_distrib。",
+      "motivation": "把一张长方形方格表沿竖线分成左右两块。一次数出整张表的格子数，或者分两块数完再相加，为什么这两种数法在一块为空时仍然相同？",
+      "statement": "证明任意自然数 $n,m,k$ 都满足 $n(m+k)=nm+nk$。",
+      "title": "自然数乘法对加法的左分配律"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261225-205423-396E-LeftDistributivityOfNaturalNumberMultiplication",
+  "review_scope": {
+    "boundary_cases": "When n is zero both counts vanish. Setting m to zero gives n times k on both sides. Setting k to zero gives n times m on both sides. With both groups empty the count is zero for every n.",
+    "correspondence": {
+      "conclusion": "Keeping n as the left factor, multiplying it by m+k gives the sum of the two products n times m and n times k.",
+      "correspondence": "Both languages quantify over the same three numbers in the same order. Lean binds them all with ∀ n m k : Nat. The left side is n * (m + k), and the outer operation on the right is addition in n * m + n * k.",
+      "definitions": "Natural numbers include zero. Juxtaposition in the statement denotes ordinary multiplication. The parentheses group m+k as the right input of multiplication by n.",
+      "hypotheses": "The only restriction is that n, m and k are natural numbers. Each can be chosen independently, and values may coincide.",
+      "reviewer": "site-review-PLeIzPQOqXsOgcX7q_970g67XmaloD0-9P2tKBCQSKU",
+      "scope": "The review covers the single equality in Nat.mul_add. The neighboring Nat.right_distrib at lines 234–235 puts the sum on the left of a product and is a separate statement.",
+      "source_statement": "Prove that for all natural numbers $n,m,k$, we have $n(m+k)=nm+nk$."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines wishpool_target_prop using Nat, its addition and multiplication, and equality. The supplied Lean 4 v4.35.0 source gives the existing proof. The target declares the proposition without assuming that proof.",
+    "domains": "All three variables range over Nat, and each sum and product is a natural number. Equality compares the two natural number counts.",
+    "nonvacuity": "For n = 2, m = 3 and k = 4, two rows of seven cells give fourteen cells, split into six and eight.",
+    "preparer": "site-publication-820c7cd286f19eea00329ea5fdef87073ef2ede9",
+    "reviewer": "site-review-PLeIzPQOqXsOgcX7q_970g67XmaloD0-9P2tKBCQSKU",
+    "source_sha256": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c",
+    "target_digest": "9f28ac7637aafa975fcc6024e058e891ff5cb49c0381b97659a18899266aa04d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Floris van Doorn",
+      "Leonardo de Moura"
+    ],
+    "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 229–232 and 237–238.",
+    "path": "README.md",
+    "prior_credit": "This classical law is already proved in the Lean standard library. The module credits Floris van Doorn and Leonardo de Moura. Nat.mul_add applies Nat.left_distrib, whose proof is by induction on the first factor. This exercise makes no claim of priority.",
+    "revision": "820c7cd286f19eea00329ea5fdef87073ef2ede9",
+    "sha256": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c"
+  },
+  "source_digest": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c",
+  "sources": {
+    "README.md": {
+      "sha256": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m k : Nat, n * (m + k) = n * m + n * k\n",
+    "state": "preparing",
+    "target_digest": "9f28ac7637aafa975fcc6024e058e891ff5cb49c0381b97659a18899266aa04d"
+  },
+  "target_id": "proposition"
+}
