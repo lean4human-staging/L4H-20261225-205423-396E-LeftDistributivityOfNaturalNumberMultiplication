@@ -1,3 +1,19 @@
+# Left distributivity of multiplication over addition on the natural numbers
+
+## Original statement
+
+Prove that for all natural numbers $n,m,k$, we have $n(m+k)=nm+nk$.
+
+## Source or original work
+
+Floris van Doorn and Leonardo de Moura, Lean 4 v4.35.0, Init.Data.Nat.Basic, Nat.mul_add (lines 237–238) and its proof via Nat.left_distrib (lines 229–232).
+
+## Definitions and assumptions
+
+The natural numbers include zero. All three variables are arbitrary. Juxtaposition denotes ordinary multiplication.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
