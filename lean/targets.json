@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20261225-205423-396E-LeftDistributivityOfNaturalNumberMultiplication",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "9f28ac7637aafa975fcc6024e058e891ff5cb49c0381b97659a18899266aa04d",
+      "source": {
+        "revision": "820c7cd286f19eea00329ea5fdef87073ef2ede9",
+        "path": "README.md",
+        "sha256": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c",
+        "authors": [
+          "Floris van Doorn",
+          "Leonardo de Moura"
+        ],
+        "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 229–232 and 237–238.",
+        "prior_credit": "This classical law is already proved in the Lean standard library. The module credits Floris van Doorn and Leonardo de Moura. Nat.mul_add applies Nat.left_distrib, whose proof is by induction on the first factor. This exercise makes no claim of priority."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for all natural numbers $n,m,k$, we have $n(m+k)=nm+nk$.",
+          "title": "Left distributivity of multiplication over addition on the natural numbers",
+          "value": "Count the cells of a rectangle with n rows by splitting its columns into groups of m and k. The same count works when one group is empty."
+        },
+        "zh": {
+          "statement": "证明任意自然数 $n,m,k$ 都满足 $n(m+k)=nm+nk$。",
+          "title": "自然数乘法对加法的左分配律",
+          "value": "把一个有 n 行的长方形按列分成两块，分别有 m 列和 k 列。按整块或分块数格子得到相同的结果，其中一块为空时也成立。"
+        }
+      }
+    }
+  }
 }
