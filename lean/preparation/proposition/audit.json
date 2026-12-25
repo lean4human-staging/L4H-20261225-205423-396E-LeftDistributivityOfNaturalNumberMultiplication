@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 each product vanishes. For m = 0 the identity reduces to n * k = 0 + n * k. For k = 0 it reduces to n * m = n * m + 0. These cases include the all-zero triple.",
+      "clause": "nat-left-distributivity",
+      "conclusion": "The sum m + k occurs to the right of n in the product. On the other side of the equality, addition joins n * m and n * k. This is precisely left distributivity, with no exchange of factors or summands.",
+      "definitions": "Both versions specify that zero belongs to the domain and that adjacent factors are multiplied. The Nat annotation fixes the arithmetic in Lean. The products nm and nk therefore read as n * m and n * k.",
+      "dependencies": "The target uses ordinary Nat arithmetic with no local redefinitions. In the cited proof, the zero case uses Nat.zero_mul. The successor case expands the products, applies the induction hypothesis and rearranges the resulting sums. Nat.mul_add then applies Nat.left_distrib to n, m and k directly.",
+      "hypotheses": "The target has no premise after the binders. It allows zero, repeated values and either order of m and k, as do the statements and the cited theorem.",
+      "nonvacuity": "The admissible triple (2, 3, 4) gives 2 * (3 + 4) = 6 + 8 = 14. Both summands are positive and distinct, so the example exercises both terms of the expansion.",
+      "quantifiers": "The English and Chinese requests both apply to every triple of natural numbers. Lean universally binds n, m and k in that order, matching the three parameters of Nat.mul_add.",
+      "scope_and_credit": "The reference points to src/Init/Data/Nat/Basic.lean at Lean 4 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc. Lines 229–232 give the proof and lines 237–238 restate the same result. The file header credits Floris van Doorn and Leonardo de Moura as module authors. The written-result registration, written-proof citation and proved-in-source classification accurately describe this known arithmetic theorem without assigning historical priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc769821030e4b77a90ae71189572d68f71f7672baf561e6aed85f36b2eedb10",
+  "repository": "lean4human-staging/L4H-20261225-205423-396E-LeftDistributivityOfNaturalNumberMultiplication",
+  "reviewer_operation": "site-review-PLeIzPQOqXsOgcX7q_970g67XmaloD0-9P2tKBCQSKU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete English and Chinese statements each ask for one universally quantified equality. The single clause includes all three variables, the parenthesized sum and both products in their original order. The assumptions in both languages specify the domain and notation. The proof at the cited lines establishes exactly that equality, with no further premise or conclusion.",
+  "source_digest": "c4e9b3f91b1d7d104e3dcb0b461f7bca965b9a3a50a82600b2a19a3567d1145c",
+  "target_id": "proposition"
+}
