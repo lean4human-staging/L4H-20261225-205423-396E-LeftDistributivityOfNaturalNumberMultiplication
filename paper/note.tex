@@ -1,0 +1,70 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Why multiplication distributes over a sum of natural numbers},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Natural number arithmetic; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Why multiplication distributes over a sum\\of natural numbers}
+\author{\href{https://orcid.org/0009-0008-4944-977X}{Haobo Ma}\\\small\texttt{@loning}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{\small 26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Split a rectangle after its first $m$ columns. Counting its cells in two ways gives left distributivity, including when one of the dimensions is zero. We relate this argument to the induction used in Lean's standard library.
+\end{abstract}
+
+\section{Splitting the columns}
+\begin{proposition}
+For all $n,m,k\in\mathbb N$, including zero, $n(m+k)=nm+nk$.
+\end{proposition}
+\begin{proof}
+Index the cells by $(i,j)$ with $0\le i<n$ and $0\le j<m+k$.
+Those with $j<m$ already form an $n$ by $m$ rectangle. On the rest,
+$(i,j)\mapsto(i,j-m)$ is a bijection onto an $n$ by $k$ rectangle:
+its inverse adds $m$ to the column index. The two sets are disjoint
+and exhaust the cells. Their sizes therefore add to $n(m+k)$.
+If $n=0$ both sets are empty. If $m=0$ or $k=0$ the corresponding
+piece is empty, and the same partition works.
+\end{proof}
+
+\section{What the formal proof uses}
+In \href{https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/Nat/Basic.lean\#L229-L238}{Lean 4.35.0, \texttt{Init.Data.Nat.Basic}, lines 229--238},
+Floris van Doorn and Leonardo de Moura's module proves
+\texttt{Nat.left\_distrib} by induction on the row count.
+An extra row contributes $m+k$ cells. The induction step amounts to
+\[
+ (nm+nk)+(m+k)=(nm+m)+(nk+k).
+\]
+The \href{https://github.com/lean4human-staging/L4H-20261225-205423-396E-LeftDistributivityOfNaturalNumberMultiplication/blob/e0692fdaf99447e643939ba93b901ec1d2d1255b/lean/proofs/proposition/Solution.lean}{accepted Lean4Human solution}
+applies \texttt{Nat.mul\_add}, which calls this library theorem directly.
+Lean checks the identity. The cell bijection is an explanation supplied here.
+
+\paragraph{Contributions and license.}
+Haobo Ma used Codex to submit the proof and prepare this note.
+The Omega Institute's research workflow used Codex to check the column
+bijection, the empty cases and the correspondence with the library proof.
+This is an exposition of a known identity. Ma is responsible for accuracy
+and \href{https://github.com/loning}{corrections}.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Why multiplication distributes over a sum of natural numbers","abstract":"Split a rectangle after its first m columns. Counting its cells in two ways gives left distributivity, including when one of the dimensions is zero. We relate this argument to the induction used in Lean's standard library.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Codex to submit the Lean proof and prepare the exposition. Responsible for accuracy and corrections."}],"project_contribution":"Checked the column bijection, zero dimensions and the correspondence with the standard library proof.","ai_use":"Haobo Ma used Codex to prepare the proof and the note and to compare the geometric argument with Lean's induction."}
